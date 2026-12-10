@@ -1,0 +1,74 @@
+# Render Blueprint: creates the website, the API and the database together.
+# Step-by-step instructions are in DEPLOY.md.
+
+databases:
+  - name: medilocate-db
+    databaseName: medilocate
+    user: medilocate
+    plan: free            # free databases expire; pick a paid plan for real use
+
+services:
+  # ---- Backend: Django API ----
+  - type: web
+    name: medilocate-api
+    runtime: python
+    plan: free            # free services sleep when idle; "starter" stays awake
+    rootDir: MediLocate-backend
+    buildCommand: >-
+      pip install -r requirements.txt &&
+      cd MediLocate &&
+      python manage.py collectstatic --noinput &&
+      python manage.py migrate --noinput
+    startCommand: cd MediLocate && gunicorn MediLocate.wsgi:application --bind 0.0.0.0:$PORT --workers 2 --timeout 60
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.13.7
+      - key: DJANGO_DEBUG
+        value: "false"
+      - key: DJANGO_SECRET_KEY
+        generateValue: true
+      - key: DATABASE_URL
+        fromDatabase:
+          name: medilocate-db
+          property: connectionString
+      # The website's address, e.g. https://medilocate.onrender.com
+      # Render asks for these when the Blueprint is created.
+      - key: CORS_ALLOWED_ORIGINS
+        sync: false
+      - key: FRONTEND_URL
+        sync: false
+      # Email (see MediLocate-backend/MediLocate/.env.example)
+      - key: EMAIL_HOST
+        sync: false
+      - key: EMAIL_HOST_USER
+        sync: false
+      - key: EMAIL_HOST_PASSWORD
+        sync: false
+      - key: DEFAULT_FROM_EMAIL
+        sync: false
+    # Uploaded application documents. A disk needs a paid plan: change
+    # plan above to "starter", then remove the # from the lines below.
+    # disk:
+    #   name: medilocate-uploads
+    #   mountPath: /var/data
+    #   sizeGB: 1
+    # and add this to envVars:
+    #   - key: DJANGO_MEDIA_ROOT
+    #     value: /var/data/private_uploads
+
+  # ---- Frontend: React website ----
+  - type: web
+    name: medilocate
+    runtime: static
+    rootDir: MediLocate-frontend
+    buildCommand: npm ci && npm run build
+    staticPublishPath: dist
+    envVars:
+      # The API's address plus /api, e.g. https://medilocate-api.onrender.com/api
+      - key: VITE_API_BASE_URL
+        sync: false
+    routes:
+      # Let the React router handle every page (e.g. /hospitals/5).
+      - type: rewrite
+        source: /*
+        destination: /index.html

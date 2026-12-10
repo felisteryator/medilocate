@@ -1,0 +1,4 @@
+html { min-width: 320px; scroll-behavior: smooth; }
+body { min-width: 320px; }
+button:focus-visible, a:focus-visible, input:focus-visible { outline: 3px solid #e1aa5d; outline-offset: 3px; }
+::selection { color: #173b39; background: #d3e9d9; }

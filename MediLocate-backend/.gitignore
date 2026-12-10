@@ -1,0 +1,9 @@
+venv/
+__pycache__/
+*.pyc
+# Secrets and local data
+MediLocate/.env
+MediLocate/db.sqlite3
+MediLocate/db.*.sqlite3
+MediLocate/private_uploads/
+MediLocate/staticfiles/

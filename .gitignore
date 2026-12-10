@@ -1,0 +1,14 @@
+MediLocate-backend/MediLocate/private_uploads/
+MediLocate-backend/MediLocate/db.sqlite3
+MediLocate-backend/MediLocate/db.*.sqlite3
+MediLocate-backend/MediLocate/staticfiles/
+data-export.json
+backups/
+MediLocate-backend/venv/
+MediLocate-frontend/node_modules/
+MediLocate-frontend/dist/
+__pycache__/
+*.py[cod]
+.env
+.env.*
+!.env.example
