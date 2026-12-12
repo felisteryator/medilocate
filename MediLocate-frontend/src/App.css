@@ -23,7 +23,7 @@ a { color: inherit; text-decoration: none; }
 .header-user { max-width: 120px; overflow: hidden; color: #56746a; font-size: 13px; text-overflow: ellipsis; }
 .header-logout-error { position: absolute; top: calc(100% + 5px); right: 0; width: 230px; color: #985951; font-size: 13px; text-align: right; }
 .hero { position: relative; min-height: 485px; padding: 76px 8.3% 68px; display: flex; align-items: center; background: #eaf3ed; overflow: hidden; }
-.hero-content { position: relative; z-index: 2; max-width: 570px; }
+.hero-content { position: relative; z-index: 2; min-width: 0; max-width: 570px; }
 .eyebrow { display: flex; align-items: center; gap: 8px; margin: 0 0 13px; color: #45836e; text-transform: uppercase; letter-spacing: 1.4px; font-size: 12px; font-weight: 700; }
 .eyebrow > span { width: 6px; height: 6px; border-radius: 50%; background: #e3a64f; }
 .hero h1, .section-heading h2, .how-section h2 { margin: 0; color: #173b39; font: 700 53px/1.12 'Manrope', sans-serif; letter-spacing: -2.5px; }
@@ -289,7 +289,7 @@ a { color: inherit; text-decoration: none; }
 .resource-list { list-style: none; margin: 0; padding: 0; }
 .resource-item { display: flex; justify-content: space-between; align-items: start; gap: 12px; padding: 13px 0; border-top: 1px solid #f0f1ec; }
 .resource-item__copy { min-width: 0; }
-.resource-item__copy h3 { margin: 0; color: #24473f; font: 700 16px 'Manrope', sans-serif; }
+.resource-item__copy h3 { margin: 0; color: #24473f; font: 700 16px 'Manrope', sans-serif; overflow-wrap: anywhere; }
 .resource-item__copy p { margin-top: 5px; color: #89968f; font-size: 14px; line-height: 1.6; }
 .quantity-label { display: inline-block; margin-top: 6px; color: #71877d; font-size: 13px; }
 .resource-item__status { flex: 0 0 auto; display: flex; flex-direction: column; align-items: end; gap: 5px; }
@@ -311,6 +311,7 @@ a { color: inherit; text-decoration: none; }
 .account-card h1 { margin: 0; color: #183b3a; font: 700 28px/1.2 'Manrope', sans-serif; letter-spacing: -1px; }
 .account-intro { margin: 10px 0 22px; color: #7c8d84; font-size: 14px; line-height: 1.7; }
 .account-form { display: grid; gap: 15px; }
+.account-card h1 + .account-form, .account-card h1 + .account-success { margin-top: 22px; }
 .account-form--grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 13px; }
 .account-form label { display: grid; gap: 6px; color: #46665b; font-size: 14px; font-weight: 700; }
 .account-form input { width: 100%; height: 46px; padding: 0 13px; border: 1px solid #cfdcd3; border-radius: 8px; outline: 0; color: #23463e; background: #fff; font-size: 16px; }
@@ -493,7 +494,7 @@ a { color: inherit; text-decoration: none; }
   .hospital-detail-page { padding-inline: 6%; }
   .filters-section { padding-inline: 6%; }
   .need-groups { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .system-dashboard { grid-template-columns: 1fr; }
+  .system-dashboard { grid-template-columns: minmax(0, 1fr); }
   .system-sidebar { gap: 10px; padding: 14px 13px; border-right: 0; border-bottom: 1px solid #e7eae2; }
   .system-sidebar__label { padding-inline: 3px; }
   .system-sidebar nav { display: flex; gap: 4px; overflow-x: auto; padding-bottom: 2px; }
@@ -537,7 +538,7 @@ a { color: inherit; text-decoration: none; }
   .hospital-profile h1 { font-size: 24px; }
   .hospital-resources { grid-template-columns: 1fr; }
   .hospital-detail-page { padding-top: 27px; padding-bottom: 45px; }
-  .admin-dashboard { grid-template-columns: 1fr; }
+  .admin-dashboard { grid-template-columns: minmax(0, 1fr); }
   .admin-sidebar { gap: 10px; padding: 14px 13px; border-right: 0; border-bottom: 1px solid #e7eae2; }
   .admin-sidebar__label { padding-inline: 3px; }
   .admin-sidebar nav { display: flex; gap: 4px; overflow-x: auto; padding-bottom: 2px; }
@@ -587,8 +588,9 @@ a { color: inherit; text-decoration: none; }
   .need-groups { grid-template-columns: 1fr 1fr; }
   .filters-row { align-items: stretch; flex-direction: column; }
   .filters-row .form-field { min-width: 0; }
-  .how-section { grid-template-columns: 45px 1fr; gap: 12px; padding: 27px 6%; }
-  .how-section > p { grid-column: 2; justify-self: start; margin-top: -4px; }
+  .how-section { grid-template-columns: minmax(0, 1fr); gap: 18px; padding: 34px 6%; }
+  .how-section h2 { font-size: 24px; }
+  .how-steps li { padding: 18px; }
   .site-footer { min-height: 112px; flex-wrap: wrap; gap: 4px 20px; padding-block: 18px; }
   .site-footer p { width: calc(100% - 140px); text-align: right; }
   .site-footer > span { width: 100%; text-align: center; }
@@ -700,7 +702,8 @@ a { color: inherit; text-decoration: none; }
 .resource-item__status .stale-note { font-size: 13px; }
 .admin-resource-row__copy .stale-note { display: block; color: #a96a14; font-size: 13px; }
 /* Auto margins shrink flex children; keep full-width pages full width */
-.app-shell > main > .hospital-detail-page, .app-shell > main > .contact-page, .app-shell > main > .not-found { width: 100%; }
+.app-shell > main > .hospital-detail-page, .app-shell > main > .contact-page { width: 100%; }
+.app-shell > main > .not-found { align-self: stretch; }
 
 /* Hospital profile: map location */
 .location-fieldset { display: grid; gap: 12px; margin: 4px 0 0; padding: 18px 20px; border: 1px solid #e8e9e2; border-radius: 12px; }
@@ -724,3 +727,12 @@ a { color: inherit; text-decoration: none; }
 .system-flag { color: #a96a14; font-style: normal; font-weight: 600; }
 .system-card-actions .admin-secondary-button { display: inline-flex; align-items: center; text-decoration: none; }
 @media (max-width: 620px) { .system-attention-list li { flex-direction: column; align-items: start; } }
+
+/* Very narrow phones: long words wrap, and a signed-in header's links move
+   onto a second row instead of being pushed off the screen. */
+.resource-item__copy p { overflow-wrap: anywhere; }
+@media (max-width: 400px) {
+  .site-header:has(.header-account:not(:empty)) { height: auto; min-height: 68px; flex-wrap: wrap; row-gap: 8px; padding-block: 12px; }
+  .header-account:not(:empty) { flex-wrap: wrap; justify-content: flex-end; margin-left: auto; }
+  .brand { flex: none; }
+}
