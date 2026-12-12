@@ -84,7 +84,7 @@ function HospitalListing() {
 
   useEffect(() => {
     const controller = new AbortController()
-    getCareNeeds({ signal: controller.signal })
+    retryWhileWaking(() => getCareNeeds({ signal: controller.signal }))
       .then(setCareNeeds)
       .catch((loadError) => { if (loadError.name !== 'AbortError') setCareNeedsError(loadError.message) })
     return () => controller.abort()
