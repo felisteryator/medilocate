@@ -96,7 +96,18 @@ function HospitalListing() {
       setLoading(true)
       setError('')
       try {
-        const results = await searchHospitals({ ...applied, location }, { signal: controller.signal })
+        // A sleeping server can take up to a minute to wake: on a timeout keep
+        // showing "loading" and ask again, rather than showing an error.
+        let results
+        for (let attempt = 1; ; attempt += 1) {
+          try {
+            results = await searchHospitals({ ...applied, location }, { signal: controller.signal })
+            break
+          } catch (attemptError) {
+            const timedOut = attemptError.message?.startsWith('The server took too long')
+            if (!timedOut || attempt >= 5) throw attemptError
+          }
+        }
         setHospitals(results)
         if (unfiltered) setStats({
           hospitals: results.length,
@@ -208,7 +219,7 @@ function HospitalListing() {
       <section className="hospital-section" id="hospitals" aria-labelledby="hospitals-title">
         <div className="section-heading">
           <div><p className="eyebrow">{searching ? 'Your search' : 'Your care, closer'}</p><h2 id="hospitals-title">{heading}</h2></div>
-          <p className="result-count" aria-live="polite">{loading ? 'Searching…' : `${hospitals.length} ${hospitals.length === 1 ? 'hospital' : 'hospitals'} found`}</p>
+          <p className="result-count" aria-live="polite">{loading ? 'Loading hospitals…' : `${hospitals.length} ${hospitals.length === 1 ? 'hospital' : 'hospitals'} found`}</p>
         </div>
         {searching && !loading && hospitals.length > 0 && <p className="results-note">Green means available, amber means limited. Call the hospital to confirm before you travel.</p>}
         {loading && <div className="hospital-grid" role="status" aria-label="Loading hospitals"><CardSkeleton /><CardSkeleton /><CardSkeleton /></div>}
