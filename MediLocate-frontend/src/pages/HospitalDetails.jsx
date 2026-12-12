@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
 import { getHospitalDetails } from '../services/hospitalService.js'
+import { retryWhileWaking } from '../services/api.js'
 import AvailabilityBadge from '../components/AvailabilityBadge.jsx'
 import LoadingSpinner from '../components/LoadingSpinner.jsx'
 import { capacityText, formatDate, isStale, staleText } from '../utils/availability.js'
@@ -41,7 +42,7 @@ function HospitalDetails() {
       setLoading(true)
       setError('')
       try {
-        setData(await getHospitalDetails(id, { signal: controller.signal }))
+        setData(await retryWhileWaking(() => getHospitalDetails(id, { signal: controller.signal })))
       } catch (loadError) {
         if (loadError.name !== 'AbortError') setError(loadError.message || 'Hospital details could not be loaded.')
       } finally {

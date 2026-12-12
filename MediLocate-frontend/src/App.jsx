@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import { BrowserRouter, Link, Navigate, Route, Routes, useLocation } from 'react-router-dom'
 import { getCareNeeds, searchHospitals } from './services/hospitalService.js'
+import { retryWhileWaking } from './services/api.js'
 import { useAuth } from './context/AuthContext.js'
 import { AuthProvider } from './context/AuthProvider.jsx'
 import HospitalDetails from './pages/HospitalDetails.jsx'
@@ -96,18 +97,7 @@ function HospitalListing() {
       setLoading(true)
       setError('')
       try {
-        // A sleeping server can take up to a minute to wake: on a timeout keep
-        // showing "loading" and ask again, rather than showing an error.
-        let results
-        for (let attempt = 1; ; attempt += 1) {
-          try {
-            results = await searchHospitals({ ...applied, location }, { signal: controller.signal })
-            break
-          } catch (attemptError) {
-            const timedOut = attemptError.message?.startsWith('The server took too long')
-            if (!timedOut || attempt >= 5) throw attemptError
-          }
-        }
+        const results = await retryWhileWaking(() => searchHospitals({ ...applied, location }, { signal: controller.signal }))
         setHospitals(results)
         if (unfiltered) setStats({
           hospitals: results.length,

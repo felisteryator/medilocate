@@ -104,6 +104,20 @@ export function getApiErrorMessage(error, fallback = 'The request could not be c
   return fallback
 }
 
+// A sleeping server can take up to a minute to wake. Ask again after a
+// timeout (up to 5 tries, about 75 seconds) so the page keeps showing
+// "loading" instead of an error. Any other error is thrown straight away.
+export async function retryWhileWaking(request, attempts = 5) {
+  for (let attempt = 1; ; attempt += 1) {
+    try {
+      return await request()
+    } catch (error) {
+      const timedOut = error.message?.startsWith('The server took too long')
+      if (!timedOut || attempt >= attempts) throw error
+    }
+  }
+}
+
 export function throwApiError(error, fallback) {
   if (axios.isCancel(error)) {
     const canceled = new Error('Request canceled.')
