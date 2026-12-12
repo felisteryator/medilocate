@@ -289,6 +289,19 @@ class HospitalCapabilitySearchView(APIView):
                 requirements.append((term, {(capability_type, term.casefold())}))
 
         tokens = search_tokens(filters.get("q", ""))
+        phrase = " ".join(tokens)
+
+        def name_rank(hospital):
+            """Hospitals named what was typed come before ones that only match
+            through their address or resources: 0 the name contains the words
+            in order, 1 the name contains every word, 2 otherwise."""
+            if not tokens:
+                return 2
+            name = " ".join(search_tokens(hospital.name))
+            if phrase in name:
+                return 0
+            return 1 if all(token in name for token in tokens) else 2
+
         origin = None
         if "latitude" in filters:
             origin = (filters["latitude"], filters["longitude"])
@@ -367,6 +380,7 @@ class HospitalCapabilitySearchView(APIView):
                 "distance_km": distance_km,
                 "confirmation_note": CONFIRMATION_NOTE,
                 "matches": matches,
+                "_name_rank": name_rank(hospital),
                 "_rank": (
                     any(
                         match["availability"] != AvailabilityStatus.AVAILABLE
@@ -380,6 +394,7 @@ class HospitalCapabilitySearchView(APIView):
             distance = result["distance_km"]
             location_rank = (distance is None, distance or 0) if origin else ()
             return (
+                result["_name_rank"],
                 *location_rank,
                 *result["_rank"],
                 result["name"].casefold(),

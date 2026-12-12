@@ -388,6 +388,21 @@ class HospitalCapabilitySearchTests(APITestCase):
         self.assertEqual(self.search(q="Beta")[0], [self.partial_hospital.id])
         self.assertEqual(self.search(q="Hidden")[0], [])
 
+    def test_hospital_named_like_the_search_comes_first(self):
+        # Both match "nairobi" and "west"; only one is called that.
+        address_match = Hospital.objects.create(
+            name="Aardvark Teaching Hospital", phone="+254 20 1000001",
+            address="Northern Bypass, Kahawa West", city="Nairobi",
+            region="Nairobi County", is_verified=True,
+        )
+        named = Hospital.objects.create(
+            name="Nairobi West Hospital", phone="+254 20 1000002",
+            address="Gandhi Avenue", city="Nairobi",
+            region="Nairobi County", is_verified=True,
+        )
+        ids, _ = self.search(q="Nairobi West Hospital")
+        self.assertEqual(ids, [named.id, address_match.id])
+
     def test_resource_names_must_match_exactly(self):
         self.assertEqual(self.search(services="Surgery")[0], [])
         self.assertEqual(len(self.search(services="emergency surgery")[0]), 2)
