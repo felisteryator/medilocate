@@ -4,9 +4,7 @@
 
 🌐 **Live site:** https://medilocate-mwg8.onrender.com
 
-MediLocate is a website that helps people in Kenya quickly find a hospital that can help them. Often, when someone is sick or injured, their family has to go from one hospital to another just to find out whether there is a free bed, the right equipment or the care they need. MediLocate solves this by letting people search for the care a patient needs and see which nearby hospitals have it available right now.
-
-Each hospital has a page showing what it offers, what is currently available and when that information was last updated, along with a phone number to call before going. Hospitals keep their own information up to date, and only approved hospitals are listed, so people can trust what they see.
+MediLocate is a website that takes the guesswork out of finding hospital care in Kenya. Instead of rushing a patient from one hospital to another and hoping one of them can help, people can check online first. They see which hospitals nearby have the beds, equipment and services the patient needs right now, and go straight to the right one. The information comes directly from the hospitals, which update it as things change. Each listing shows what is available, how recent the information is, and a number to call to confirm before travelling. Only approved hospitals appear, so the information can be trusted. By connecting patients with the right hospital from the start, MediLocate helps people get treated sooner, avoids wasted trips and eases the stress of a medical emergency.
 
 ## Features
 
